@@ -1,0 +1,5 @@
+enseash
+enseash_q*
+!*.c
+*.o
+.vscode/
