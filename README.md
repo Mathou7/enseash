@@ -2,7 +2,7 @@
  
 TP de synthèse – 2A Majeure Informatique (BIBENS Mathis et GRAVE Yanis)
 
-<img width="557" height="442" alt="Capture d&#39;écran 2026-12-16 172706" src="https://github.com/user-attachments/assets/6b3c087c-48bf-4c1d-9a1f-2f095e61e93b" />
+<img width="420" height="172" alt="Capture d&#39;écran 2026-12-16 172706" src="https://github.com/user-attachments/assets/ba73765a-6b12-46e9-a6a7-225cdc93b802" />
 
 ## Compilation et exécution
  
