@@ -1,7 +1,9 @@
 # enseash – Micro shell ENSEA
  
-TP de synthèse – 2A Majeure Informatique
- 
+TP de synthèse – 2A Majeure Informatique (BIBENS Mathis et GRAVE Yanis)
+
+<img width="557" height="442" alt="Capture d&#39;écran 2026-12-16 172706" src="https://github.com/user-attachments/assets/6b3c087c-48bf-4c1d-9a1f-2f095e61e93b" />
+
 ## Compilation et exécution
  
 ```bash
@@ -112,3 +114,15 @@ Chaque module a un rôle unique. Les constantes sont définies par des **#define
 - **executor** : création des processus, redirections et mesure du temps.
  
 Le **main** ne contient plus que la boucle principale, qui appelle les fonctions de ces modules.
+
+---
+
+## Question 8 – Pipe **|**
+
+**Objectif** : exécuter des commandes comme **ls | wc -l**.
+
+**Réalisation** :
+- La ligne est coupée en deux au niveau du **|** avec **strchr**, puis chaque partie est découpée avec **parse_command()**.
+- **execute_pipe()** crée un tube avec **pipe** et lance deux fils : celui de gauche écrit dans le tube, celui de droite lit dedans, grâce à **dup2**.
+- Le tube est fermé partout après usage, sinon la commande de droite attend indéfiniment.
+- Le shell attend les deux fils avec **waitpid**.
