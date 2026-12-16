@@ -36,8 +36,6 @@ Chaque module a un rôle unique. Les constantes sont définies par des **#define
  
 **Réalisation** : **display_welcome()** et **display_prompt()** écrivent leur message sur la sortie standard avec **write**. La longueur est calculée avec **strnlen**.
  
-**Appels système** : **write**
- 
 ---
  
 ## Question 2 – Boucle REPL
@@ -49,9 +47,7 @@ Chaque module a un rôle unique. Les constantes sont définies par des **#define
 - Un processus fils est créé avec **fork**. Il remplace son code par la commande avec **execvp**. Le père attend la fin du fils avec **wait**.
 - Si la commande n'existe pas, le fils se termine avec **exit** pour ne pas continuer la boucle du shell.
 - Le buffer de la commande est alloué avec **malloc** et libéré avec **free**.
- 
-**Appels système** : **read**, **fork**, **execvp**, **wait**, **exit**
- 
+
 ---
  
 ## Question 3 – Sortie avec **exit** ou Ctrl+D
@@ -62,8 +58,6 @@ Chaque module a un rôle unique. Les constantes sont définies par des **#define
 - **is_exit_command()** compare la ligne à **"exit"** avec **strncmp**, en incluant le **'\0'** pour qu'une commande comme **exitx** ne soit pas acceptée.
 - Ctrl+D fait renvoyer 0 à **read**.
 - Dans les deux cas, la boucle s'arrête, **display_bye()** affiche le message de départ et la mémoire est libérée.
- 
-**Appels système** : **read**
  
 ---
  
@@ -76,8 +70,6 @@ Chaque module a un rôle unique. Les constantes sont définies par des **#define
 - **display_status_prompt()** lit ce **status** avec **WIFEXITED** / **WEXITSTATUS** (terminaison normale) et **WIFSIGNALED** / **WTERMSIG** (terminaison par un signal).
 - Le texte du prompt est construit avec **snprintf**, puis affiché avec **write**.
  
-**Appels système** : **wait**, **write**
- 
 ---
  
 ## Question 5 – Temps d'exécution
@@ -88,8 +80,6 @@ Chaque module a un rôle unique. Les constantes sont définies par des **#define
 - **clock_gettime(CLOCK_MONOTONIC, ...)** est appelé avant le **fork** et après le **wait**. La durée en millisecondes est calculée à partir des secondes et des nanosecondes.
 - **CLOCK_MONOTONIC** ne change pas si l'heure du système est modifiée.
 - La durée est transmise par un pointeur, puisque la valeur de retour sert déjà au **status**.
- 
-**Appels système** : **clock_gettime**
  
 ---
  
@@ -102,8 +92,6 @@ Chaque module a un rôle unique. Les constantes sont définies par des **#define
 - Les mots sont rangés dans le tableau **args**, terminé par **NULL**, puis passés à **execvp**.
 - **args** est alloué dynamiquement. Sa taille est limitée par **ARGS_MAX**, et une case est toujours gardée pour le **NULL**.
 - Une ligne vide ne lance rien et réaffiche le prompt.
- 
-**Appels système** : **fork**, **execvp**, **wait**
  
 ---
  
@@ -124,5 +112,3 @@ Chaque module a un rôle unique. Les constantes sont définies par des **#define
 - **executor** : création des processus, redirections et mesure du temps.
  
 Le **main** ne contient plus que la boucle principale, qui appelle les fonctions de ces modules.
- 
-**Appels système** : **open**, **dup2**, **close**
