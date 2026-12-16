@@ -1,5 +1,7 @@
 #include <stdlib.h>
-#include "command.h"
+#include "reader.h"
+#include "parser.h"
+#include "executor.h"
 #include "display.h"
 
 int main(void) {
@@ -20,14 +22,17 @@ int main(void) {
             break;
         }
 
-        parse_command(command, args);
+        char *input_file;
+        char *output_file;
+
+        parse_command(command, args, &input_file, &output_file);
         if (args[0] == NULL) {
             display_prompt();
             continue;
         }
 
         long elapsed_ms;
-        int status = execute_command(args, &elapsed_ms);
+        int status = execute_command(args, input_file, output_file, &elapsed_ms);
         display_status_prompt(status, elapsed_ms);
     }
     
