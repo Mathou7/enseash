@@ -6,6 +6,7 @@
 
 #define REDIRECT_IN  "<"
 #define REDIRECT_OUT ">"
+#define PIPE_SYMBOL  '|'
 
 void parse_command(char *command, char **args, char **input_file, char **output_file);
 

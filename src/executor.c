@@ -16,6 +16,10 @@ static void redirect_to_file(char *file, int flags, int target_fd) {
     close(fd);
 }
 
+static long elapsed_ms_between(struct timespec start, struct timespec end) {
+    return (end.tv_sec - start.tv_sec) * MS_PER_SEC + (end.tv_nsec - start.tv_nsec) / NS_PER_MS;
+}
+
 int execute_command(char **args, char *input_file, char *output_file, long *elapsed_ms) {
     struct timespec start, end;
 
@@ -44,7 +48,7 @@ int execute_command(char **args, char *input_file, char *output_file, long *elap
 
     clock_gettime(CLOCK_MONOTONIC, &end);
 
-    *elapsed_ms = (end.tv_sec - start.tv_sec) * MS_PER_SEC + (end.tv_nsec - start.tv_nsec) / NS_PER_MS;
+    *elapsed_ms = elapsed_ms_between(start, end);
 
     return status;
 }

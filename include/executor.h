@@ -9,5 +9,6 @@
 #define FILE_PERMISSIONS (S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH)
 
 int execute_command(char **args, char *input_file, char *output_file, long *elapsed_ms);
+int execute_pipe(char **left_args, char **right_args, long *elapsed_ms);
 
 #endif
